@@ -114,3 +114,46 @@ RAG lets an LLM answer from your own documents.
 
 In this repo I installed LangChain and ChromaDB for this (Day 1) but have
 not built a RAG pipeline yet.
+
+## Day 4: Exploratory data analysis
+
+### Run
+
+- Load the sample dataset: `python load_sample_data.py`
+- Run the EDA: `python eda.py india_data.csv`
+
+Install the extra packages first: `pip install matplotlib seaborn`
+
+### What it does
+
+- `eda.py` prints `describe()`, `info()` and `isnull().sum()`, saves a
+  histogram for every numeric column, a correlation heatmap and top-10
+  category counts, and prints facts to help write observations.
+- `load_sample_data.py` loads `data/sample_dataset.csv` and prints the
+  rows, columns, data types, a 5-row preview and missing values.
+
+### Output
+
+EDA run:
+
+<img src="eda_output.png" alt="Output of eda.py" width="700">
+
+Sample data loaded:
+
+<img src="load_data_output.png" alt="Output of load_sample_data.py" width="700">
+
+### Plots
+
+![Distributions](eda_plots/distributions.png)
+![Correlation heatmap](eda_plots/correlation_heatmap.png)
+![Top 10 states](eda_plots/top_State.png)
+
+### Key findings
+
+- 517 districts, 9 columns, no missing values and no exact duplicates.
+- Internet households (skew 6.19) and population (skew 1.50) are strongly
+  right-skewed; literacy rate is roughly symmetric.
+- Latitude vs district code correlate at -0.89, probably a coincidence
+  of how codes were numbered.
+
+Full write-up: [EDA_NARRATIVE.md](EDA_NARRATIVE.md)
