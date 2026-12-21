@@ -53,14 +53,36 @@ quality issue.
 
 ## Day 3: Data flow
 
+### Setup
+
+1. Activate the environment: `.venv\Scripts\Activate.ps1`
+2. Install the packages: `pip install -r requirements.txt`
+
+### Run
+
+- Clean a dataset: `python data_cleaning.py india_data.csv --outlier-col Population`
+- Run the tests: `python -m pytest -v`
+- Trace imports: `python trace_imports.py`
+
 ### Cleaning pipeline
 
 ```
-INPUT                PROCESS                                   OUTPUT
-india_data.csv --> load_data() --> inspect_data() -->
-                   clean_data(): strip text, drop duplicates,
-                   fill missing --> outlier check -->
-                   output/cleaned_data.csv
+india_data.csv   (INPUT)
+      |
+      v
+load_data()          read the CSV
+      |
+      v
+inspect_data()       shape, dtypes, missing values, duplicates
+      |
+      v
+clean_data()         strip text, drop duplicates, fill missing
+      |
+      v
+outlier_mask()       optional outlier check
+      |
+      v
+output/cleaned_data.csv   (OUTPUT)
 ```
 
 ### Analysis pipeline
@@ -69,6 +91,15 @@ india_data.csv --> load_data() --> inspect_data() -->
 india_data.csv --> pandas_manipulation.py --> filter / groupby /
 merge / pivot table --> output/cleaned.csv + cleaned.parquet
 ```
+
+### Output
+
+- Cleaning run: rows went from [N before] to [N after]; [N] outliers
+  found in `Population`; saved to `output/cleaned_data.csv`.
+- Tests: [5 passed].
+
+![Cleaning output](cleaning_output.png)
+![Test output](pytest_output.png)
 
 ### Core concept: retrieval-augmented generation (RAG)
 
