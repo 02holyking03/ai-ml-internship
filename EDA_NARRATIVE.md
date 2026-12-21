@@ -5,15 +5,15 @@ Command used: `python eda.py india_data.csv`
 
 ## 5 Observations
 
-1. **The dataset is complete.** It has 517 rows and 9 columns (2 text, 7 numeric), with 0 missing values and 0 exact duplicate rows. This means no cleaning is needed for missing data. *(Evidence: `info()`, `isnull().sum()`.)*
+1. **The dataset is complete.** It has 517 rows and 9 columns (2 text, 7 numeric), with 0 missing values and 0 exact duplicate rows. This means no cleaning is needed for missing data. _(Evidence: `info()`, `isnull().sum()`.)_
 
-2. **Internet households are extremely right-skewed.** The skew is 6.19, the mean (about 10,570) is almost three times the median (3,754), the maximum is 256,170, and there are 62 outliers. Averages for this column are misleading. *(Evidence: `describe()`, facts list.)*
+2. **Internet households are extremely right-skewed.** The skew is 6.19, the mean (about 10,570) is almost three times the median (3,754), the maximum is 256,170, and there are 62 outliers. Averages for this column are misleading. _(Evidence: `describe()`, facts list.)_
 
-3. **Population is right-skewed too, but less strongly.** The skew is 1.50 and the values range from about 35 thousand to about 11 million, with 11 outliers. A few very large districts pull the average up. *(Evidence: `describe()`, facts list.)*
+3. **Population is right-skewed too, but less strongly.** The skew is 1.50 and the values range from about 35 thousand to about 11 million, with 11 outliers. A few very large districts pull the average up. _(Evidence: `describe()`, facts list.)_
 
-4. **Literacy rate is roughly symmetric.** The skew is -0.02, the mean is about 62%, the range is 34 to 89, and there are no outliers. It is the best-behaved column. *(Evidence: `describe()`, facts list.)*
+4. **Literacy rate is roughly symmetric.** The skew is -0.02, the mean is about 62%, the range is 34 to 89, and there are no outliers. It is the best-behaved column. _(Evidence: `describe()`, facts list.)_
 
-5. **The correlations are mixed.** Latitude and district code have a strong negative correlation (-0.89), which is probably a coincidence of how codes were numbered, since district code is an identifier. Population and internet households have a moderate positive correlation (0.57): bigger districts have more households online. *(Evidence: facts list, heatmap.)*
+5. **The correlations are mixed.** Latitude and district code have a strong negative correlation (-0.89), which is probably a coincidence of how codes were numbered, since district code is an identifier. Population and internet households have a moderate positive correlation (0.57): bigger districts have more households online. _(Evidence: facts list, heatmap.)_
 
 ## Plots
 
@@ -33,7 +33,7 @@ The strongest cell is latitude vs district code (-0.89). Population vs internet 
 
 ![Top 10 states by number of districts](eda_plots/top_State.png)
 
-The state with the most districts in the data is ______ (read it from the longest bar in the chart).
+The state with the most districts in the data is UTTAR PRADESH.
 
 ## EDA narrative
 
