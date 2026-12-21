@@ -50,3 +50,36 @@ are passed as command-line options.
 but the page does not state its origin. Some districts appear under more than
 one state with identical numbers (for example Aurangabad), which is a data
 quality issue.
+
+## Day 3: Data flow
+
+### Cleaning pipeline
+
+```
+INPUT                PROCESS                                   OUTPUT
+india_data.csv --> load_data() --> inspect_data() -->
+                   clean_data(): strip text, drop duplicates,
+                   fill missing --> outlier check -->
+                   output/cleaned_data.csv
+```
+
+### Analysis pipeline
+
+```
+india_data.csv --> pandas_manipulation.py --> filter / groupby /
+merge / pivot table --> output/cleaned.csv + cleaned.parquet
+```
+
+### Core concept: retrieval-augmented generation (RAG)
+
+RAG lets an LLM answer from your own documents.
+
+1. **Embedding:** documents are split into chunks, and a model
+   (sentence-transformers) turns each chunk into a vector of numbers.
+2. **Vector search:** the vectors are stored in a database (ChromaDB). A
+   question is embedded the same way, and the most similar chunks are found.
+3. **LLM synthesis:** those chunks are put into the prompt, and the LLM
+   writes an answer based on them, instead of relying on memory alone.
+
+In this repo I installed LangChain and ChromaDB for this (Day 1) but have
+not built a RAG pipeline yet.
