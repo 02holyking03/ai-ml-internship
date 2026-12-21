@@ -4,3 +4,4 @@ venv/
 .history/
 output/
 .history/
+__pycache__/
