@@ -23,3 +23,30 @@ Practice work for the Cynaris AI/ML internship, Week 1.
 
 - Python: (paste the output of `python --version`)
 - LangChain 1.7.0 and ChromaDB installed and verified
+
+## Project structure (Day 2)
+
+This repo has no subfolders yet; everything sits at the top level.
+
+| File                                                     | Purpose                                                                        |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `numpy_fundamentals.py`                                  | Day 1: array shapes, broadcasting, vectorised operations, mean/std/correlation |
+| `pandas_manipulation.py`                                 | Day 2: load, filter, groupby, merge, pivot table, CSV/Parquet export           |
+| `project_structure.py`                                   | Prints the project's file layout (Day 2 project task)                          |
+| `data.csv`                                               | Iris dataset exported from scikit-learn (Day 1)                                |
+| `india_data.csv`                                         | District-level Indian dataset (Day 2)                                          |
+| `numpy_output.png`, `pandas_output.png`, `rag_setup.png` | Output evidence screenshots                                                    |
+| `requirements.txt`                                       | Python packages used                                                           |
+| `.gitignore`                                             | Excludes virtual environments, `output/` and `.history/`                       |
+
+**Entry points:** there is no `main.py`. Each script runs on its own
+(`python pandas_manipulation.py india_data.csv`).
+
+**Configuration:** none yet. There is no `.env` or `config.py`; column names
+are passed as command-line options.
+
+**Dataset source:** `india_data.csv` was downloaded from a Hugging Face space
+(ColinceTatsa/StreamlitAppSpace). It appears to be Census 2011 district data,
+but the page does not state its origin. Some districts appear under more than
+one state with identical numbers (for example Aurangabad), which is a data
+quality issue.
