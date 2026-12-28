@@ -157,3 +157,25 @@ Sample data loaded:
   of how codes were numbered.
 
 Full write-up: [EDA_NARRATIVE.md](EDA_NARRATIVE.md)
+
+## Day 5: Data visualisation
+
+`visualise.py` builds a four-panel dashboard from the sample dataset:
+top states by mean literacy, the literacy distribution, population vs
+internet households (log scale), and literacy by state (box plot).
+
+```powershell
+python visualise.py data/sample_dataset.csv
+```
+
+<img src="visualise_output.png" alt="Terminal output of visualise.py" width="700">
+
+<img src="docs/week1_output.png" alt="Week 1 dashboard" width="800">
+
+### Observations
+
+1.Ranking: Kerala has the highest mean literacy (83.8%) and Bihar the lowest (50.6%) among states with at least five districts, a gap of 33.2 points. Mizoram is second at 75.0%.
+
+2.Relationship: Population and households with internet have a correlation of 0.57. The scatter plot on log axes rises steadily, so more populous districts tend to have more internet households, but at any population size the values vary widely, so population alone does not explain internet access.
+
+3.Spread: Literacy across the 517 districts runs from 34% to 89%, and the mean (62.5%) is close to the median (62.0%), so the distribution is fairly balanced. In the box plot, Bihar's whole box sits lowest, and Karnataka and Madhya Pradesh each have a district near 34%, far below their state's typical value.
