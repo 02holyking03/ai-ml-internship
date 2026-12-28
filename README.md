@@ -179,3 +179,29 @@ python visualise.py data/sample_dataset.csv
 2.Relationship: Population and households with internet have a correlation of 0.57. The scatter plot on log axes rises steadily, so more populous districts tend to have more internet households, but at any population size the values vary widely, so population alone does not explain internet access.
 
 3.Spread: Literacy across the 517 districts runs from 34% to 89%, and the mean (62.5%) is close to the median (62.0%), so the distribution is fairly balanced. In the box plot, Bihar's whole box sits lowest, and Karnataka and Madhya Pradesh each have a district near 34%, far below their state's typical value.
+
+## Week 1 summary
+
+**Overview:** five days of AI/ML foundations. Each day was built on its own
+branch with at least two commits and merged into `main` by pull request.
+
+| Day | Topic         | Deliverable                                                      |
+| --- | ------------- | ---------------------------------------------------------------- |
+| 1   | NumPy         | `numpy_fundamentals.py`: arrays, broadcasting, statistics        |
+| 2   | pandas        | `pandas_manipulation.py`: filter, groupby, merge, pivot, Parquet |
+| 3   | Data cleaning | `data_cleaning.py` with 5 passing pytest tests                   |
+| 4   | EDA           | `eda.py`, plots and `EDA_NARRATIVE.md`                           |
+| 5   | Visualisation | `visualise.py`: four-panel dashboard                             |
+
+**Key findings (517 Indian districts)**
+
+- Kerala has the highest mean literacy (83.8%) and Bihar the lowest (50.6%).
+- Population and internet households correlate at 0.57.
+- Internet households are strongly right-skewed (skew 6.19).
+- Data-quality issue: some districts repeat across states with identical numbers.
+
+**Skills:** NumPy, pandas, matplotlib, seaborn, pytest, Git branching and
+pull requests, exploratory analysis, technical documentation.
+
+**Challenges:** Windows and virtual-environment setup, finding a real dataset,
+and Git branch and push issues.
